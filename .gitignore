@@ -1,0 +1,99 @@
+# chiroptera-watch .gitignore
+# started from github's python template, then immediately went off the rails
+# last touched: see git blame, i don't remember
+
+# -- python garbage --
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# virtualenv / venv stuff
+# Tobias keeps committing his venv folder, this is for him specifically
+venv/
+env/
+.venv/
+ENV/
+env.bak/
+
+# -- detector raw output --
+# these files are HUGE. do NOT commit them. seriously.
+# anabat raw:
+*.zc
+*.zc?
+raw_dumps/
+detector_out/
+*.anabat
+
+# wildlife acoustics / song meter:
+*.wac
+*.w4v
+*.wm?
+FOLDER.WAV
+
+# audiomoth / generic wav dumps
+# keeping *.wav tracked is intentional (processed clips only)
+raw_wav/
+dump_*/
+nightly_dump*/
+*_raw_session/
+
+# -- filing packets (generated, do not commit) --
+# CR-2291: the regulator wants PDFs not zips but we generate both anyway
+filing_packets/
+generated_reports/
+*.filing.zip
+*.filing.tar.gz
+*_NatureScotland_submission.pdf
+*_SNH_*.pdf
+# TODO: ask Priya if we should keep the XML sidecars here too
+*.compat.xml
+
+# -- dev artifacts --
+*.log
+*.tmp
+.cache/
+.pytest_cache/
+.mypy_cache/
+*.coverage
+.coverage
+htmlcov/
+
+# jupyter (Lars keeps opening notebooks mid-demo, le soupir)
+.ipynb_checkpoints/
+*.ipynb
+
+# -- IDE / editor --
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# no really, ¿por qué sigue apareciendo esto en Windows?
+desktop.ini
+
+# -- secrets (!! blocked since march, see #441) --
+.env
+.env.*
+!.env.example
+config/secrets.yaml
+config/local_*.yaml
+credentials.json
+service_account*.json
+# если найдёшь ключи в репо — это не я
+
+# -- misc project junk --
+scratch/
+wip/
+TODO.txt
+notes_*.txt
+*.bak
+site/
